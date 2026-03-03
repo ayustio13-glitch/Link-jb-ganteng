@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halo 😄</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 95%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+#toggleBtn {
+    background: #ff4757;
+    color: white;
+}
+
+#toggleBtn.on {
+    background: #2ed573;
+}
+
+.inputs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.inputs input {
+    padding: 8px;
+    text-align: center;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#checkBtn {
+    background: #3742fa;
+    color: white;
+}
+
+#result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.joinBtn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.joinBtn:hover {
+    background: #1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Halo 😄</h1>
+    <p>Join grub ku wak</p>
+
+    <button id="toggleBtn">OFF</button>
+
+    <p>Masukin susun kata: <b>ADMIN GANTENG</b></p>
+
+    <div class="inputs">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+    </div>
+
+    <button id="checkBtn">DONE</button>
+
+    <div id="result"></div>
+
+    <a class="joinBtn" href="https://chat.whatsapp.com/LS7Q47BzCGF8SvamolCKHh?mode=gi_t" target="_blank">
+        🚀 Join WhatsApp
+    </a>
+</div>
+
+<script>
+const toggleBtn = document.getElementById("toggleBtn");
+
+toggleBtn.addEventListener("click", function() {
+    if (toggleBtn.classList.contains("on")) {
+        toggleBtn.classList.remove("on");
+        toggleBtn.textContent = "OFF";
+    } else {
+        toggleBtn.classList.add("on");
+        toggleBtn.textContent = "ON";
+    }
+});
+
+document.getElementById("checkBtn").addEventListener("click", function() {
+    const inputs = document.querySelectorAll(".inputs input");
+    let word = "";
+
+    inputs.forEach(input => {
+        word += input.value.toUpperCase();
+    });
+
+    if (word === "ADMINGANTENG") {
+        document.getElementById("result").innerHTML = "🔥 BENAR BOS-TUAN BESAR!";
+        document.getElementById("result").style.color = "green";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Salah, coba lagi!";
+        document.getElementById("result").style.color = "red";
+    }
+});
+</script>
+
+</body>
+</html>
